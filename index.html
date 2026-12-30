@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-elem 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ألعاب اللمّة</title>
+    <meta
+      name="claude:search"
+      content="Arabic games website, right to left, for one phone. Twelve party games to pass around: outsider word game, trivia board, taboo, charades, bomb, would you rather, reaction duel, mafia, truth or dare, draw and guess, most likely to, connect four. Twelve solo games: Arabic Wordle, memory, snake, 2048, math, Simon, minesweeper, sudoku, brick breaker, 15 puzzle, tic-tac-toe, flappy falcon. Educational: program a robot, build a workflow, coding quizzes. Saves scores. Bold red, teal and saffron look."
+    />
+    <meta
+      name="description"
+      content="30 لعبة بالعربي من جوال واحد: ألعاب للأهل والأصحاب، وألعاب تلعبها لحالك، وألعاب تعلّمك البرمجة والأتمتة."
+    />
+    <meta name="theme-color" content="#c1232c" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:title" content="ألعاب اللمّة" />
+    <meta
+      property="og:description"
+      content="30 لعبة بالعربي من جوال واحد: ألعاب للأهل والأصحاب، وألعاب تلعبها لحالك، وألعاب تعلّمك البرمجة والأتمتة."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="home">
+      <header>
+        <nav class="wrap">
+          <b>ألعاب اللمّة</b><a href="#games">للمّة</a><a href="#solo">لحالك</a
+          ><a href="#tests">تعليمية</a><a href="#people">النقاط</a>
+        </nav>
+        <div class="wrap hero">
+          <div>
+            <h1>جوال واحد يكفي اللمّة كلها</h1>
+            <p>
+              30 لعبة: 12 للأهل والأصحاب تدوّرون فيها الجوال بينكم، و12 تلعبها
+              لحالك، و6 تعليمية في البرمجة والأتمتة.
+            </p>
+          </div>
+          <div class="cta">
+            <button id="rnd">اختر لنا لعبة</button
+            ><button class="alt" id="goP">أضف اللاعبين</button>
+          </div>
+        </div>
+        <svg
+          id="scene"
+          viewBox="0 0 1200 460"
+          preserveAspectRatio="xMidYMax slice"
+          role="img"
+          aria-label="أربعة أصحاب جالسين في مجلس حول جوال ودلّة قهوة"
+        ></svg>
+      </header>
+      <main>
+        <section class="wrap sec">
+          <h2>وش نلعب؟</h2>
+          <div id="games" class="gs"></div>
+        </section>
+        <section id="solo">
+          <div class="wrap sec">
+            <h2>العب لحالك</h2>
+            <p>كل لعبة تحفظ أفضل نتيجة لك على هذا الجهاز.</p>
+            <div id="sg" class="gs"></div>
+          </div>
+        </section>
+        <section id="tests">
+          <div class="wrap sec">
+            <h2>ألعاب تعليمية</h2>
+            <p>
+              تعلّم البرمجة والأتمتة باللعب: لعبتين تفاعلية، وأربع اختبارات مع
+              شرح كل جواب.
+            </p>
+            <div id="tg" class="gs"></div>
+          </div>
+        </section>
+        <section id="people">
+          <div class="wrap sec pl">
+            <div>
+              <h2>اللاعبين ونقاط السهرة</h2>
+              <p id="hint"></p>
+              <form id="add">
+                <input
+                  id="name"
+                  maxlength="16"
+                  autocomplete="off"
+                  aria-label="اسم اللاعب"
+                  placeholder="اسم لاعب جديد"
+                /><button>أضف</button>
+              </form>
+              <button class="link" id="zero">صفّر النقاط</button>
+            </div>
+            <ul id="list"></ul>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="wrap">
+          <b class="big" style="font-size: 26px">ألعاب اللمّة</b
+          ><b>صُنع في السعودية بواسطة <bdi lang="en">Saja kariri</bdi></b
+          ><span>الأسماء والنقاط محفوظة على هذا الجهاز فقط.</span>
+        </div>
+      </footer>
+    </div>
+    <div id="stage" hidden>
+      <div class="bar">
+        <b id="gname"></b><button id="snd"></button
+        ><button id="exit">خروج</button>
+      </div>
+      <main id="play"></main>
+    </div>
+    <div id="toast" role="status" hidden>
+      <span></span><button>تراجع</button>
+    </div>
+
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

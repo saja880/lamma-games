@@ -1,0 +1,14 @@
+.claude/
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.env
+*.log
+
+__pycache__/
+
+*.zip
